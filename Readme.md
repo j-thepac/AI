@@ -63,32 +63,7 @@ results = index.similarity_search(query_text="highest salaries",
 display(results)
 ```
 
+
 ## LANG Chain
-```
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import Chroma
-
-def pdf_to_chunks(pdf_path):
-    pages = PyPDFLoader(pdf_path).load()
-    chunks = RecursiveCharacterTextSplitter(chunk_size=100,chunk_overlap=20)\
-            .split_documents(pages)
-    return chunks
-
-def chunks_vectorEmbedding(chunks):
-    embed_fn = OpenAIEmbeddings(model="text-embedding-3-small")
-    Chroma.from_documents(documents=chunks, embedding=embed_fn, persist_directory="./chroma_db")
-    chroma_db_con = Chroma(persist_directory="./chroma_db",embedding_function=embed_fn)
-    return chroma_db_con
-
-if __name__ == "__main__":
-    user_query = input("Enter your query: ")
-    chunks = pdf_to_chunks("myfile.pdf")
-    chroma_db_con = chunks_vectorEmbedding(chunks)
-    llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0)
-    rel_chunks = chroma_db_con.similarity_search(user_query, k=3)
-    context = "\n\n".join(chunk.page_content for chunk in rel_chunks)
-    response = llm.invoke( f"Question:{user_query}\n, Context:\n{context}\n")
-    print(response.content)
-```
+1. Common interface to connect different LLMs, embedding models, vector databases, and other tools.
+2. Similar to Terraform's provider model
