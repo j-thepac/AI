@@ -23,7 +23,7 @@ iteration 3: Me too      # Result
 2.2+11.5= 13.7 ---> Performs iteration 1--> Me i love u
 ```
 ## RAG (Retrievel Augmented Generation)
-1. RAG = PDF + Vector DB + LLM 
+1. RAG = PDF > Embedding > Vector DB > LLM 
 2. Vector Database
     - Data is divided into chunks > Vectors > Stored as Vectors / Embeddings 
     - Fuzzy search = Semantic / Similarity Search / Cosine Similarity 
@@ -64,6 +64,9 @@ display(results)
 ```
 
 
-## LANG Chain
-1. Common interface to connect different LLMs, embedding models, vector databases, and other tools.
-2. Similar to Terraform's provider model
+## LANG Chain (RAG)
+1. Used in RAG
+2. Convert Text to Embeddings and Vector DB connection 
+2. Common interface to connect different LLMs, embedding models, vector databases, and other tools.
+3. Similar to Terraform's provider model
+
