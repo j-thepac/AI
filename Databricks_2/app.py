@@ -30,7 +30,7 @@ def upload():
 
 @app.post("/query")
 def query():
-    matches = store.search(question=request.json["question"], top_k=3, source=request.json.get("source"))
+    matches = store.search(question=request.json["question"], top_k=3)
     if not matches: return jsonify(error="No matching PDF chunks found"), 404
     context = "\n\n".join(row[1] for row in matches)
     prompt = f"Answer only from the context.\nContext:\n{context}\n\nQuestion: {request.json["question"]}"

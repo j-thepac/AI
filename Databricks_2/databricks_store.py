@@ -42,9 +42,8 @@ def source_exists(source):
     cursor.execute(f"SELECT 1 FROM {table} WHERE source = ? LIMIT 1", (source,))
     return cursor.fetchone() is not None
 
-def search(query, top_k=3, source=None):
+def search(query, top_k=3):
     args = {"query_text": query, "columns": ["id", "text", "source"], "num_results": top_k}
-    if source: args["filters"] = {"source": source}
     result = client.get_index(ai_search, index).similarity_search(**args)
     return result.get("result", {}).get("data_array", [])
 
