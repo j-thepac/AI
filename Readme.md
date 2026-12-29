@@ -67,6 +67,9 @@ display(results)
 ## LANG Chain (RAG)
 1. Used in RAG
 2. Convert Text to Embeddings and Vector DB connection 
-2. Common interface to connect different LLMs, embedding models, vector databases, and other tools.
-3. Similar to Terraform's provider model
+3. Common interface to connect different LLMs, embedding models, vector databases, and other tools.
+4. Similar to Terraform's provider model
+5. Langchain for Databricks - https://docs.langchain.com/oss/python/integrations/providers/databricks 
 
+## Tools [https://docs.langchain.com/oss/python/integrations/providers/overview]
+1. Langchain Provides external tool integration Eg: DB search , 
