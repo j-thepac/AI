@@ -1,6 +1,0 @@
-databricks-ai-search
-databricks-sql-connector
-flask
-pypdf
-google-genai
-pyarrow
