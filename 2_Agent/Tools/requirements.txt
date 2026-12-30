@@ -1,0 +1,5 @@
+langchain-community
+ddgs
+wikipedia
+langchain_experimental
+langchain_google_genai
